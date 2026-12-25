@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hacknews2md-v3"
+dynamic = ["version"]
+description = "Clean-slate v3 monorepo for Hacker News daily and Product Hunt monthly publishing with strict 3-package DAG"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "requests>=2.31",
+    "certifi",
+    "beautifulsoup4>=4.12.0",
+    "Pillow>=10.0",
+    "httpx>=0.25",
+    "markdown>=3.4.0",
+    "tinycss2>=1.2.1",
+    "structlog>=24.0",
+    "click>=8.1",
+    "tzdata; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+producthunt = []
+hackernews = [
+    "pillow-avif-plugin",
+    "lxml",
+    "playwright",
+    "youtube-transcript-api",
+    "pypdf",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+publisher = "hn_publisher.cli:main"
+ph2md = "ph_publisher.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["publisher_core*", "hn_publisher*", "ph_publisher*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "publisher_core.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"

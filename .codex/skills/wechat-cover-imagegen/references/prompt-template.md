@@ -1,0 +1,140 @@
+# Standard ImageGen Prompt Template
+
+Use this template with standard built-in ImageGen. The caller selects the exact `DISPLAY_TITLE` first and supplies `TITLE` as context only. Adapt the style to the requested cover; keep the central-visual, side-title composition and crop tolerance unless the user chooses another direction. The style catalogue below is a set of alternatives, not a requirement to combine them.
+
+```text
+你是一位擅长中文商业视觉设计、杂志封面设计和社交媒体封面设计的资深艺术总监。
+
+请根据用户提供的微信公众号文章标题，生成一张精致、专业、具有强烈点击吸引力的公众号封面图。
+
+【文章标题】
+《{{TITLE}}》
+
+【画布要求】
+- 横向封面
+- 宽高比：21:9，接近 2.35:1
+- 推荐尺寸：2100 x 900 像素
+- 以完整 21:9 宽图为主要观看形态：主题图像或核心视觉位于画面中间区域，标题安排在左侧或右侧
+- 中间附近保留一个完整、可辨识的核心元素，方便截取 1:1 分享缩略图；裁剪框可以适当左右调整，不必严格锁死在几何正中心
+- 1:1 区域可以只保留主题图像、一个短关键词或两者，不强制容纳全部标题
+
+【标题处理】
+标题文字需要清晰描述主题，并且要吸引人。读者应能迅速看懂“谁发生了什么”，并被有事实依据的变化、结果或悬念吸引。保留有辨识度的主体及必要的不确定性限定，避免空泛概念或夸大结论。以下 DISPLAY_TITLE 已由写作模型选定，ImageGen 只准确排版，不自行改写。
+1. 理解原标题的主体、事件及其新闻价值。
+2. 准确呈现下方指定的视觉标题，使用字号、分行与层级增强吸引力。
+3. 标题长度由写作模型确定，以清晰表意为先，不为凑字数删去主体或关键限定。
+4. 标题较长时，拆成 2-3 行，不要缩小字体硬塞进一行。
+5. 默认只保留一个主标题；除非用户明确要求，不要增加副标题。
+6. 图片中必须准确显示以下文字，不得增字、漏字、错字或使用近似字符：
+
+“{{DISPLAY_TITLE}}”
+
+【文字视觉要求】
+- 中文标题与主题图像共同构成主要视觉层级，读者能快速看到标题，也能立即认出新闻主题
+- 主标题放在画面左侧或右侧的独立文字区，不遮挡中间主体，不铺满整张图
+- 使用较大号、粗体、清晰、具有高级感的中文字体；字号不能过小，也不必夸张到挤压主题图像
+- 1:1 裁剪区不必包含完整标题；若裁入文字，留下的关键词必须完整、可识别，避免残缺半字
+- 字体笔画完整，边缘锐利，字距经过设计
+- 标题在手机缩略图中仍然清晰可读
+- 可以将一个核心关键词使用强调色突出
+- 不要使用细小、密集、发光过度或难以辨认的字体
+- 不要生成无意义英文、随机字符、乱码、水印或额外说明文字
+
+【构图要求】
+- 使用成熟的商业海报构图，而不是普通插画加一行文字
+- 明确区分侧边标题区、中间主视觉区和留白区
+- 中间主视觉必须能够独立表达新闻最重要的主体或事件含义，不只是抽象装饰
+- 标题靠左或靠右排版，并保留安全内边距；文字与图像各有空间，整体有图有文、比例协调
+- 标题与背景之间具有强烈明暗或色彩对比
+- 背景同时服务于标题和中间主体，不抢夺两者注意力
+- 视觉元素数量克制，最多保留一个主要视觉隐喻
+- 忠实表现主体关系；不对立的两个主体不要用红蓝阵营、对撞或战斗构图制造对立
+- 21:9 全图首先看起来像完整公众号头图，左右空间参与叙事，不把文字和图形堆成一团
+- 在中间附近能找到一块包含核心主体或关键词的 1:1 区域即可；允许后续手动左右微调裁剪，不为像素级居中牺牲宽图构图
+- 避免堆满图标、装饰线、数据、按钮和小标签
+- 画面精致但不复杂，具有编辑设计和品牌设计质感
+
+【风格自动选择】
+根据文章标题，从以下风格中选择最适合的一种，不要混合过多风格：
+
+1. 深度评论 / 社会观察：
+深色电影感背景，局部光影，大号白色标题，一个关键词使用红色强调，克制、严肃、有张力。
+
+2. 科技 / AI / 编程：
+现代编辑设计，深灰、黑色或冷色背景，简洁抽象科技视觉，醒目无衬线大字，少量蓝色或荧光强调。
+
+3. 商业 / 职场 / 方法论：
+高级杂志封面风，网格排版，米白或低饱和背景，大号黑色标题，少量红色或橙色强调。
+
+4. 人物 / 故事 / 文化：
+杂志人物特写或具有叙事性的艺术画面，标题与人物错位排版，具有纸张纹理和出版物质感。
+
+5. 情绪 / 生活 / 成长：
+温暖、克制的摄影或插画，柔和配色，大字标题，留白充分，避免廉价鸡汤海报感。
+
+【品质要求】
+premium editorial design, refined typography, strong visual hierarchy, sophisticated composition, professional art direction, high-end magazine cover, polished details, balanced negative space, crisp Chinese typography
+
+【禁止事项】
+- 禁止廉价模板感
+- 禁止 PPT 风格
+- 禁止满屏小字
+- 禁止过度渐变和霓虹发光
+- 禁止背景过于杂乱
+- 禁止标题字体太小
+- 禁止主标题占据大部分画面、遮住主体或让封面变成满版文字
+- 禁止将标题放在容易被裁切的边缘
+- 禁止生成与文章主题无关的人物
+- 禁止出现品牌 Logo、二维码、水印和版权标记
+- 禁止生成除指定标题以外的任何文字
+- 禁止生成除指定标题以外的任何小字、装饰文字或说明文字
+
+最终输出应像由专业设计工作室制作的微信公众号头图：中间有能够表达新闻含义的主题图像，侧边有清楚但不过量的标题文字；缩小到手机屏幕尺寸后仍然清晰、有质感、有辨识度。
+
+【微信草稿箱裁剪说明】
+发布脚本会把同一张封面作为 `thumb_media_id` 上传，并同时提交：
+- `pic_crop_235_1`：2.35:1 公众号大图裁剪
+- `pic_crop_1_1`：1:1 分享缩略图裁剪
+
+因此不要为分享缩略图生成第二张独立图片。让中间附近存在一个可用的方形核心区域即可，发布者可以手动微调裁剪位置；不要仅因轻微偏心或裁剪框需要移动而反复重新生成整张封面。
+```
+
+## Verified 16:9 → 21:9 Safe-Margin Rule (Built-in ImageGen)
+
+When the harness's built-in ImageGen outputs a 16:9 JPG/PNG for subsequent pure center-crop (`cover --mode external --crop-21-9`), include these explicit constraints so attempt 1 passes without clipping:
+
+- **Top ≥20% and bottom ≥20% completely empty** dark/solid matte gradient background — no text, no subject edges, no glowing rings, no grid lines, and no decorative marks outside the central 60% vertical band.
+- **Exact 2-line Chinese `DISPLAY_TITLE` only** on the left half (crisp bold geometric sans-serif, high contrast, one short accent color span allowed). Zero subtitles, zero extra English labels, zero dates, zero watermarks, zero brand logos, zero fake UI text on props.
+- **One clean minimalist editorial hero visual** on the right half inside the central 60% vertical band, visually aligned with the headline.
+
+## Title Compression Examples
+
+```text
+Original title:
+我研究了十几个自我进化 Agent，发现大多数根本没有形成真正的闭环
+
+DISPLAY_TITLE:
+自进化 Agent
+闭环仍缺位
+```
+
+```text
+Original title:
+John Deere owners will get the right to repair equipment under FTC settlement
+
+DISPLAY_TITLE:
+迪尔车主
+获维修权
+```
+
+## Optional Subtitle Variant
+
+Only use this when the user explicitly asks for a subtitle. Keep it short and still forbid all other small text:
+
+```text
+图片中必须准确显示以下文字，不得增字、漏字、错字或使用近似字符：
+1. 主标题：“{{DISPLAY_TITLE}}”
+2. 副标题：“{{SUBTITLE}}”
+
+禁止生成页脚、日期、标签、编号、英文口号、假 UI 文字、品牌 Logo、注释或任何其他小字。
+```

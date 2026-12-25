@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# All SQLite databases, journals, and runtime data
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+data/
+output/
+
+# All local configuration and secret files (keep only *.example templates)
+config/*
+!config/*.example
+!config/*.example.*
+*.local.json
+.env
+.env.*
+!.env.example

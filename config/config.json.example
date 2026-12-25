@@ -1,0 +1,17 @@
+{
+    "wechat": {
+        "appid": "your-appid-here",
+        "appsec": "your-appsec-here"
+    },
+    "security": {
+        "allow_tun_fake_ip": true
+    },
+    "proxy": {
+        "enabled": false,
+        "type": "http",
+        "host": "",
+        "port": 0,
+        "username": "",
+        "password": ""
+    }
+}

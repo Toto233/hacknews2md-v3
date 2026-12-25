@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint and format check
+        run: |
+          ruff check publisher_core hn_publisher ph_publisher scripts tests
+          ruff format --check publisher_core hn_publisher ph_publisher scripts tests
+
+      - name: Type check
+        run: mypy publisher_core hn_publisher ph_publisher --ignore-missing-imports
+
+      - name: Run full tests with coverage across all 3 packages
+        run: |
+          pytest tests/ --cov=publisher_core --cov=hn_publisher --cov=ph_publisher --cov-report=term-missing
+        env:
+          PYTHONPATH: .
+
+      - name: Smoke test fresh DB initialization
+        run: |
+          python -m hn_publisher.cli doctor
+          python -m ph_publisher.cli --root /tmp/ph_ci doctor
